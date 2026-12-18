@@ -1,1 +1,1 @@
-module.exports = require('../lib/api').config;
+module.exports = require('./_lib/api').config;

@@ -1,1 +1,1 @@
-module.exports = require('../lib/api').admin;
+module.exports = require('./_lib/api').admin;

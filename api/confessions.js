@@ -1,1 +1,1 @@
-module.exports = require('../lib/api').confessions;
+module.exports = require('./_lib/api').confessions;

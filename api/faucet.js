@@ -1,1 +1,1 @@
-module.exports = require('../lib/api').faucet;
+module.exports = require('./_lib/api').faucet;

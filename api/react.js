@@ -1,1 +1,1 @@
-module.exports = require('../lib/api').react;
+module.exports = require('./_lib/api').react;

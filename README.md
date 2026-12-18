@@ -20,7 +20,7 @@ stylesheet; the only changes are listed in `build/solana.py`.
 ## Layout
 - `build/build.py` builds `public/index.html` from `orig/` (2014 html), `data/` (confessions, images, css),
   `build/app.js` (page script) and `build/solana.py` (Solana/pump.fun changes). Run `npm run build:site`.
-- `api/*.js` Vercel functions, all logic in `lib/`.
+- `api/*.js` Vercel functions, all logic in `api/_lib/`.
 - `server.js` local server (`node server.js`).
 - `scripts/` local test chain setup + end-to-end tests, and the one-time launch helper.
 - `snapshot-2014-blank.html` the site as it was before Solana (blank starting point).

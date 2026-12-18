@@ -1,1 +1,1 @@
-module.exports = require('../lib/api').send;
+module.exports = require('./_lib/api').send;

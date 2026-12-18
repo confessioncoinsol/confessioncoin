@@ -1,1 +1,1 @@
-module.exports = require('../lib/api').tip;
+module.exports = require('./_lib/api').tip;
