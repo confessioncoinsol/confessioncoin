@@ -1,12 +1,15 @@
-"""Build the revived ConfessionCoin page from the original 2015 markup + stylesheet.
-Inputs: /tmp/cfn/orig (archived html/css/js), /tmp/cfn/data (confessions.json, img/, style-2014.css)
-Output: /tmp/cfn/site/index.html
+"""Build the ConfessionCoin page from the original 2014 markup + stylesheet, wired to Solana.
+Inputs: orig/ (archived html/css/js), data/ (confessions.json, img/, style-2014.css), build/app.js, build/solana.py
+Output: public/index.html        Run: python3 build/build.py
 """
-import json, base64, re, os
+import json, base64, re, os, sys
 
-O = '/tmp/cfn/orig/'
-D = '/tmp/cfn/data/'
-OUT = '/tmp/cfn/site/index.html'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+O = ROOT + 'orig/'
+D = ROOT + 'data/'
+OUT = ROOT + 'public/index.html'
+sys.path.insert(0, ROOT + 'build')
+import solana
 
 def b64(path, mime):
     return 'data:%s;base64,%s' % (mime, base64.b64encode(open(path, 'rb').read()).decode())
@@ -53,7 +56,6 @@ SEARCH = ("ConfessionCoin is the Cryptocurrency Confessional: an anonymous wall 
           "with its confession box, sort links, search and paging. Also known as CFN or a crypto confession wall.")
 head_new = '''<head>
 <title>ConfessionCoin</title>
-<meta name="claude:search" content="%s">
 <meta charset="UTF-8" />
 <meta name="description" content="The Cryptocurrency Confessional is a place to confess the things that you don't want to in real life.  Secrets are best shared.  Try ConfessionCoin now." />
 <meta name="keywords" content="Cryptocurrency Confessions" />
@@ -69,8 +71,8 @@ head_new = '''<head>
 <style type="text/css">
 %s
 </style>
-<script type='text/javascript' src='https://code.jquery.com/jquery-1.11.0.min.js'></script>
-<script type='text/javascript' src='https://code.jquery.com/ui/1.9.2/jquery-ui.min.js'></script>
+<script type='text/javascript' src='vendor/jquery-1.11.0.min.js'></script>
+<script type='text/javascript' src='vendor/jquery-ui-1.9.2.min.js'></script>
 <script type='text/javascript'>
 %s
 </script>
@@ -81,8 +83,9 @@ body { background-color: #333333; }
 .cfn-fallback { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
 .cfn-fallback > div { background: #fff; max-width: 500px; width: 100%%; padding: 16px; }
 #penance-address, #current-tip-address { word-break: break-all; }
+.confession .text { overflow-wrap: anywhere; }
 </style>
-</head>''' % (SEARCH.replace('"', '&quot;'), style, uicss, loadercss, loaderjs)
+</head>''' % (style, uicss, loadercss, loaderjs)
 page = page.replace(head_old, head_new)
 page = page.replace('<!-- Copyright (C) 2014 ConfessionCoin -->\n', '')
 page = '<!-- Copyright (C) 2014 ConfessionCoin -->\n' + page[page.index('<!DOCTYPE'):]
@@ -149,6 +152,7 @@ for k in ('win', 'mac', 'lin', 'git', 'min'):
     download = download.replace('<a href="#%s">' % k, '<a href="#download" data-scroll="dl-%s">' % k).replace('<a name="%s">' % k, '<a id="dl-%s">' % k)
 
 
+h, about, faucets, exchanges, download, pools, social = solana.patch(h, about, faucets, exchanges, download, pools, social)
 opens = len(re.findall(r'<div[\s>]', h)) - h.count('</div>')
 print('unclosed divs in home:', opens)
 h += '</div>' * max(0, opens)
@@ -157,13 +161,14 @@ views = ('<div class="cfn-view" id="view-home">' + h + '</div>\n' +
                  [('about', about), ('pools', pools), ('faucets', faucets),
                   ('exchanges', exchanges), ('social', social), ('download', download)]))
 page = page.replace(home, '\n\n' + views + '\n')
+page = solana.patch_page(page)
 
 # ---------- data + script ----------
 c = json.load(open(D + 'confessions.json'))
 rows = [[x['id'], x['text'], x['approx_date'], x['likes'], x['me_too'], x['tip_address'], x['tx']] for x in c]
 data = json.dumps(rows, ensure_ascii=False).replace('<', '\\u003c')
-js = open('/tmp/cfn/site/app.js').read().replace('__DATA__', data)
-page = page.replace('</body>', '<script>\n' + js + '\n</script>\n</body>')
+js = open(ROOT + 'build/app.js').read().replace('__DATA__', data)
+page = page.replace('</body>', '<script src="vendor/solana-web3.min.js"></script>\n<script>\n' + js + '\n</script>\n</body>')
 
 # ---------- images ----------
 for k, v in IMG.items():

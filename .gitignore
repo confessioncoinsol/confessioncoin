@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.key
+wallets*.json
+.vercel
+__pycache__/

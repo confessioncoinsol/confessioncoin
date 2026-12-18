@@ -1,0 +1,16 @@
+{
+  "name": "confessioncoin",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ConfessionCoin, the Cryptocurrency Confessional, revived on Solana",
+  "scripts": {
+    "dev": "node server.js",
+    "build:site": "python3 build/build.py"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@solana/spl-token": "0.4.15",
+    "@solana/web3.js": "1.99.0",
+    "bs58": "5.0.0"
+  }
+}
