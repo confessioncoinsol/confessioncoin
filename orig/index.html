@@ -1,0 +1,605 @@
+<!-- Copyright (C) 2014 ConfessionCoin -->
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<title>ConfessionCoin</title>
+<meta charset="UTF-8" />
+<meta name="description" content="The Cryptocurrency Confessional is a place to confess the things that you don't want to in real life.  Secrets are best shared.  Try ConfessionCoin now." />
+<meta name="keywords" content="Cryptocurrency Confessions" />
+<meta name="robots" content="noodp,noydir" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="http://www.confessioncoin.com/" />
+<link rel="stylesheet" type="text/css" href="css/style.css" media="all" />
+<link rel="stylesheet" type="text/css" href="css/jquery.loader.min.css" media="all" />
+<link rel="stylesheet" type="text/css" href="css/jquery-ui.css" media="all" />
+<link href='http://fonts.googleapis.com/css?family=Ubuntu' rel='stylesheet' type='text/css'>
+<script type='text/javascript' src='js/jquery.min.js'></script>
+<script type='text/javascript' src='js/jquery-ui.min.js'></script>
+<script type='text/javascript' src='js/jquery.loader.min.js'></script>
+<!--[if lt IE 9]><script src="js/html5.js"></script><![endif]-->
+<script src="js/confessioncoin.js"></script>
+<style type='text/css'>
+.no-break br { display: none !important; }
+body { background-color: #333333; }
+</style>
+</head>
+
+<body>
+<div class="site-container">
+
+<a href="http://confessioncoin.com/"><img src="images/confessioncoin-desktop-logo.png" /></a>
+
+<nav class="nav-secondary">
+<div class="widget-area">
+<section class="widget widget_nav_menu">
+<div class="widget-wrap">
+<div>
+<ul id="menu-secondary-menu" class="menu">
+<li class="menu-item menu-item-type-custom menu-item-object-custom">
+<a href="http://confessioncoin.com/">Home</a>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom">
+<a href="http://confessioncoin.com/about.php">About</a>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom">
+<a target="_blank" href="http://explorer.confessioncoin.com/">Block Explorer</a>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom">
+<a href="http://confessioncoin.com/pools.php">Mining Pools</a>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom">
+<a href="http://confessioncoin.com/faucets.php">Faucets & Giveaways</a>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom">
+<a href="http://confessioncoin.com/exchanges.php">Exchanges</a>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom">
+<a href="http://confessioncoin.com/social.php">Social</a>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom">
+<a href="http://confessioncoin.com/download.php">Download</a>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+</nav>
+
+<img src="images/confessioncoin-bar.png"/>
+
+<div>
+
+                  <div id="confession-box-form" class="hide-mobile">
+<p>
+<br>
+It will cost you a random amount from 1-5 ConfessionCoins to post your confession.<br><br>
+        <i>Don't have any coins yet?  Just enter your confession and we'll pay your penance for a limited time!  Also, <a target="_blank" href="download.php">download</a> the wallet and get some free coins <a target="_blank" href="http://www.reddit.com/r/ConfessionCoin/comments/26i7bw/post_your_confession_adresses_and_recieve_some/">here</a> or <a target="_blank" href="http://bitcoingarden.tk/forum/index.php?topic=510.0">here</a>.<br>NOTE: To expedite the posting of your confession, you must pay your own penance.  And yes, we are ignoring spam/non-sensical confessions entered.</i>
+</p>
+            <form method="post" action="javascript:post_confession(document.getElementById('confession-text').value,document.getElementById('confession-tip-address').value);" id="confession-form" class="confession-form">
+              <input type="text" id="confession-tip-address" name="confession-tip-address" value="" placeholder="Your CFN address for receiving Tips on this confession (optional) ..." />
+              <textarea id="confession-text" name="confession-text" rows="4" style="width: 100%;" placeholder="Type Confession Here ..." onkeyup="count_characters(this, 'counter', 500);"></textarea>
+              <div id="counter" style="float: left; margin: 4px 0;">500 left</div>
+              <div style="text-align: right; margin: 4px 0;">
+                <input style="padding: 5px;" id="confession-submit" type="submit" value="Confess" class="confession-box-submit button" />
+              </div>
+            </form>
+          </div>
+              
+
+
+<div class="entry-content" itemprop="text">
+<p style="text-align: center;">
+<h2 style="text-align: center;">
+<a href="http://confessioncoin.com/">all confessions</a>
+<img alt="burst" src="images/burst.png" width="18" height="20" />
+<a href="http://confessioncoin.com/?sort=like">most liked</a>
+<img alt="burst" src="images/burst.png" width="18" height="20" />
+<a href="http://confessioncoin.com/?sort=me_too">most relatable</a>
+</h2>
+<p style="text-align: center;">
+
+<div>
+<section id="search" class="widget widget_search">
+<div class="widget-wrap">
+<h4 class="widget-title widgettitle">looking for something specific?</h4>
+<form method="get" class="search-form" action="javascript:void(0);">
+<input type="search" name="search_text" autocomplete="off" value="" placeholder="Search Confessions (keywords less than 3 characters long are ignored)..." onkeyup="confessioncoin_search(this.value, 'search_result_div');"/>
+<input type="submit" value="Search" />
+</form>
+</div>
+</section>
+</div>
+
+<div class="confession-list-tag">
+<ul class="confession-list">
+<div id="search_result_div">
+<li class="confession" id="confession-list-167">
+<div><a href="http://confessioncoin.com/?confession=167">#167</a></div>
+<div class="text">it's all about that bass ... no trouble ...</div>
+<div style="float: right;">recorded 4 months 3 weeks ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('167','1','0'); return false;" class="like-button">
+like (<span id="num-likes-167" class="confessions-count">2</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('167','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-167" class="confessions-count">1</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('CVKZEVBHX6ot6SrqJdFiceNEf2EDdLC1BY'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=4e274578ced9ec34c4108c9d82c7089e49f4de2ee5232d3e2bc2a6cf34b9784a" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-166">
+<div><a href="http://confessioncoin.com/?confession=166">#166</a></div>
+<div class="text">tip</div>
+<div style="float: right;">recorded 5 months 3 weeks ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('166','1','0'); return false;" class="like-button">
+like (<span id="num-likes-166" class="confessions-count">1</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('166','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-166" class="confessions-count">1</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('Cdi9GbyE1C9Au8ZEXw3PSLb7fnV6EC9jdk'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=bd22e95193599bef945cd06f8275f854233401a2f5e14b559570c30f53bda4d7" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-165">
+<div><a href="http://confessioncoin.com/?confession=165">#165</a></div>
+<div class="text">the world is destroyed gradually and me alone, I can do nothing.</div>
+<div style="float: right;">recorded 6 months, 1 week ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('165','1','0'); return false;" class="like-button">
+like (<span id="num-likes-165" class="confessions-count">0</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('165','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-165" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=9baf921b7486c89c230e7155722ae7aa2fba04cb4e81d63335c65216f9a3857a" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-164">
+<div><a href="http://confessioncoin.com/?confession=164">#164</a></div>
+<div class="text">Forgot about this coin until it was on my feed, then I was like Shit Yeah!!!</div>
+<div style="float: right;">recorded 6 months, 1 week ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('164','1','0'); return false;" class="like-button">
+like (<span id="num-likes-164" class="confessions-count">0</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('164','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-164" class="confessions-count">1</span>)</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=60ae110c9ddddf96594b64a6cb024f862a8c4c30262bbd5f2fe93686016886e6" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-163">
+<div><a href="http://confessioncoin.com/?confession=163">#163</a></div>
+<div class="text">It. Is. Time. -WlSt4898</div>
+<div style="float: right;">recorded 6 months 2 weeks ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('163','1','0'); return false;" class="like-button">
+like (<span id="num-likes-163" class="confessions-count">0</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('163','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-163" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=91394ea2e0bcd6f66494083160edaf5158cef2fb287c307b3bc2bbf5771fe8f5" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-162">
+<div><a href="http://confessioncoin.com/?confession=162">#162</a></div>
+<div class="text">saw coin on coindesk ... why no one confessed?</div>
+<div style="float: right;">recorded 6 months 3 weeks ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('162','1','0'); return false;" class="like-button">
+like (<span id="num-likes-162" class="confessions-count">1</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('162','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-162" class="confessions-count">1</span>)</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=04720ae09640e9c6f57e8a99406abb4923b4941cfcd03522892803bc37e60a65" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-161">
+<div><a href="http://confessioncoin.com/?confession=161">#161</a></div>
+<div class="text">derpa derpa derpa gimme tip!</div>
+<div style="float: right;">recorded 7 months 2 weeks ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('161','1','0'); return false;" class="like-button">
+like (<span id="num-likes-161" class="confessions-count">0</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('161','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-161" class="confessions-count">1</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('CcmSmFoRADKPpbyGM6FufbpHk2EZBYgP28'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=ece02f9d209ed2b0c414e27f3384c0a53b5d7cd26c138b90037a3b22a6087d4d" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-160">
+<div><a href="http://confessioncoin.com/?confession=160">#160</a></div>
+<div class="text">Ce1cgFnxkHvZYrGGXHJP4hueMBhW1kVcNS ^^</div>
+<div style="float: right;">recorded 8 months ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('160','1','0'); return false;" class="like-button">
+like (<span id="num-likes-160" class="confessions-count">0</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('160','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-160" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('Ce1cgFnxkHvZYrGGXHJP4hueMBhW1kVcNS'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=fe97f2d27fea65b0bc1bec5384d41bd18540c3bc777e962c4b4a97982612f964" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-159">
+<div><a href="http://confessioncoin.com/?confession=159">#159</a></div>
+<div class="text">Ce1cgFnxkHvZYrGGXHJP4hueMBhW1kVcNS</div>
+<div style="float: right;">recorded 8 months ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('159','1','0'); return false;" class="like-button">
+like (<span id="num-likes-159" class="confessions-count">0</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('159','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-159" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=c871742dd7e96ba019dcd7d8a68600f752b3189f6dcd8ba5446b70781ebeaab1" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-158">
+<div><a href="http://confessioncoin.com/?confession=158">#158</a></div>
+<div class="text">I gave a total crypto n00b an encrypted paper wallet with 0.1 LTC on it knowing full well they'd never figure out how to retrieve it.  I find this amusing too!</div>
+<div style="float: right;">recorded 8 months 3 weeks ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('158','1','0'); return false;" class="like-button">
+like (<span id="num-likes-158" class="confessions-count">0</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('158','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-158" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('Ccr33uaCpKTnPiTAd3XVfFrqwQMoXp9JmN'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=620d7513ccfe67c157cb31cd748e5e4960287177c47ff46bc329cedd26a2de7b" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-157">
+<div><a href="http://confessioncoin.com/?confession=157">#157</a></div>
+<div class="text">t?rk yok mu burda :)</div>
+<div style="float: right;">recorded 8 months 4 weeks ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('157','1','0'); return false;" class="like-button">
+like (<span id="num-likes-157" class="confessions-count">0</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('157','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-157" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=d62886f9ae54edacaf5946ef48a38672ac1d450607cc66ac99bff7f001f02fdc" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-156">
+<div><a href="http://confessioncoin.com/?confession=156">#156</a></div>
+<div class="text">I confess that I just want the tip</div>
+<div style="float: right;">recorded 9 months, 1 week ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('156','1','0'); return false;" class="like-button">
+like (<span id="num-likes-156" class="confessions-count">1</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('156','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-156" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('CVngzSeQgvVz2ZhaHDdLwK4yFXEu2gfvFj'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=0a42b4231b7c565fd5594dd9e952f94c0b4bc05560fc9908c229120f42fa247a" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-155">
+<div><a href="http://confessioncoin.com/?confession=155">#155</a></div>
+<div class="text">Cmon get up or just 7 month?</div>
+<div style="float: right;">recorded 9 months, 1 week ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('155','1','0'); return false;" class="like-button">
+like (<span id="num-likes-155" class="confessions-count">1</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('155','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-155" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('CUwCZhTsj6AGEw3YvejWECywDuiCjwWvxD'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=32f75762fbfaa6752eb0a7c30d9de87c0bca48cf8fcabcea1a580dada5966c16" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-154">
+<div><a href="http://confessioncoin.com/?confession=154">#154</a></div>
+<div class="text">I am a sex addict and look at tits and ass all day... so often that I even have twitter accounts i follow that post it all day... the wife even knows this and will randomly flash me her DDs sometimes just cuz she knows it makes me smile.</div>
+<div style="float: right;">recorded 9 months, 1 week ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('154','1','0'); return false;" class="like-button">
+like (<span id="num-likes-154" class="confessions-count">3</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('154','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-154" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('CbvPN9TjmpGFQ9JcMMxbZoT1Ex71AdE7CK'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=16e56a8dab76c5afb78406b0e8291e9d00fd009e99a205901271a1066f2d4b0c" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-153">
+<div><a href="http://confessioncoin.com/?confession=153">#153</a></div>
+<div class="text">I once commited insurence fraud, I said a car hit me in a parkinglot... i hit a stopsign </div>
+<div style="float: right;">recorded 9 months 2 weeks ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('153','1','0'); return false;" class="like-button">
+like (<span id="num-likes-153" class="confessions-count">0</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('153','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-153" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=68c3cd062b90ae1ee6b24e43eec513b1180f83475ff5b186a25921ddd688ff34" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-152">
+<div><a href="http://confessioncoin.com/?confession=152">#152</a></div>
+<div class="text">When my cat poops on the carpet I turn a blind eye until my wife discovers it. Now the cat thinks its cool to shit on my carpet and look me in the eye... fucking positive reneforcement </div>
+<div style="float: right;">recorded 9 months 2 weeks ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('152','1','0'); return false;" class="like-button">
+like (<span id="num-likes-152" class="confessions-count">1</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('152','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-152" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=ba1df46fe6bf0951856e31a918139646e810edff589169ac4b8270d730eab90d" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-151">
+<div><a href="http://confessioncoin.com/?confession=151">#151</a></div>
+<div class="text">Is this thing on?</div>
+<div style="float: right;">recorded 9 months 3 weeks ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('151','1','0'); return false;" class="like-button">
+like (<span id="num-likes-151" class="confessions-count">2</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('151','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-151" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('CJN4qwo1FBENTaSsaa5ULLMLwZRteJ9FCb'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=242df14af1417ab481152453921f75ae1420e359ea106611bc19a39e221f3c9b" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-150">
+<div><a href="http://confessioncoin.com/?confession=150">#150</a></div>
+<div class="text">I am the bitcoin bearwhale.  No wait, that's a lie.  I confess.</div>
+<div style="float: right;">recorded 9 months 4 weeks ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('150','1','0'); return false;" class="like-button">
+like (<span id="num-likes-150" class="confessions-count">0</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('150','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-150" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('CbrfCDTn8SHun2YGB4xyYS3DsyLCT7gkEF'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=1ffc1d9ba3016ae88f66b2a6be570d257778be2e23bcbf3654f561153c4c15f5" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-149">
+<div><a href="http://confessioncoin.com/?confession=149">#149</a></div>
+<div class="text">Told a 9 year old jesus was not real... he asked for me to prove it... i said you just have to have faith</div>
+<div style="float: right;">recorded 10 months ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('149','1','0'); return false;" class="like-button">
+like (<span id="num-likes-149" class="confessions-count">4</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('149','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-149" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('CbWFqHfBEi1r5i3rLMWsP8cSXpXNstb4WV'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=1852d28331de0304a0a4180730fb18233a43c845dbf5d740219d563425a43e2e" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<li class="confession" id="confession-list-148">
+<div><a href="http://confessioncoin.com/?confession=148">#148</a></div>
+<div class="text">ran out of yummy groceries a few days ago ... my cat's food isn't that bad tho!</div>
+<div style="float: right;">recorded 10 months ago</div>
+<ul class="actions">
+<li class="like">
+<a href="#" onclick="update_user_data('148','1','0'); return false;" class="like-button">
+like (<span id="num-likes-148" class="confessions-count">1</span>)</a></li>
+<li>
+<a href="#" onclick="update_user_data('148','0','1'); return false;" class="me-too-button">
+me too! (<span id="num-me_too-148" class="confessions-count">0</span>)</a>
+</li>
+<li class="tip">
+<a href="#" onclick="show_tip_address('CfEnnA2wBJpRHoawnVgCUZVCR6fkQSJWUB'); return false;" class="like-button">
+tip
+</a>
+</li>
+<li class="tip">
+<a target="_blank" href="http://explorer.confessioncoin.com/index.php?transaction=37b6727844eb24b3438e038fb9eab9fd061ba3f4f9ec602223487952c9b96010" class="like-button">
+block explorer
+</a>
+</li>
+</ul>
+</li>
+<div class="prev_next hide-mobile">
+<a class="next" href="?page=2">&larr; Older Confessions</a>
+</div>
+</div>
+
+		  <form action="http://confessioncoin.com/" method="get" style="text-align: center;">
+            			<table id="jump" style="margin: auto; width: 300px">
+			  <tr>
+				<td class="jump-text" width="150" style="font-size: 13px; color: #525252">Jump to page:</td>
+				<td class="input" width="60"><input value="" type="text" id="page" name="page" value="" class="text" style="width: 60px"></td>
+				<td width="60"><button class="button submit" value="Go!" type="submit">Go!</button></td>
+			  </tr>
+			</table>
+		  </form>
+
+          <form action="http://confessioncoin.com/" method="get" style="text-align: center;">
+            <table id="jump-to-confession" style="margin: auto; width: 300px;">
+              <tr>
+                <td class="jump-text" width="150" style="font-size: 13px; color: #525252">Jump to confession:</td>
+                <td class="input" width="60"><input value="" type="text" id="page" name="confession" class="text" value="" style="width: 60px"></td>
+                <td width="60"><button class="button submit" value="Go!" type="submit">Go!</button></td>
+              </tr>
+            </table>
+          </form>
+
+          <form action="http://confessioncoin.com/" method="get" style="text-align: center;">
+            <table id="jump-to-confession" style="margin: auto; width: 300px;">
+              <tr>
+                <td class="jump-text" width="150" style="font-size: 13px; color: #525252">Random confession:</td>
+                <td class="input" width="60"><input type="hidden" name="confession" value="163" /></td>
+                <td width="60"><button class="button submit" value="Go!" type="submit">Go!</button></td>
+              </tr>
+            </table>
+          </form>
+
+<p>&nbsp;</p>
+
+
+<div id="main-alert" title="ConfessionCoin Info"></div>
+<div id="payment-dialog" title="Pay for your Confession!"></div>
+
+<footer class="site-footer">
+<div class="wrap"><p><span style="color: #969696;">© Copyright 2014 ConfessionCoin.</span></p></div>
+</footer>
+
+</div>
+</body>
+</html>
+
