@@ -74,7 +74,14 @@ async function finish(tx, payer) {
   const sim = await conn().simulateTransaction(tx).catch((e) => ({ value: { err: e.message } }));
   if (sim.value.err) {
     const logs = (sim.value.logs || []).join(' ');
-    if (/insufficient (lamports|funds)/i.test(logs) || /InsufficientFunds/.test(JSON.stringify(sim.value.err))) throw fail('Not enough SOL in your wallet to pay the penance and network fee.');
+    if (/insufficient (lamports|funds)/i.test(logs) || /"InsufficientFunds"/.test(JSON.stringify(sim.value.err))) throw fail('Not enough SOL in your wallet to pay the penance and network fee.');
+    const rent = sim.value.err && sim.value.err.InsufficientFundsForRent;
+    if (rent) {
+      const acct = tx.compileMessage().accountKeys[rent.account_index];
+      if (acct && acct.equals(penance())) throw fail('The confession wallet is not open yet.  Please try again later.', 503);
+      if (rent.account_index === 0) throw fail('Not enough SOL in your wallet to pay the penance and network fee.');
+      throw fail('That address has no SOL yet, so the first payment to it must be at least 0.00089 SOL.');
+    }
     if (JSON.stringify(sim.value.err).includes('AccountNotFound')) throw fail('Your wallet has no SOL yet. Add a little SOL to pay the network fee.');
     console.error('simulation failed', sim.value.err, logs);
     throw fail('This transaction would fail on the network. Please try again later.');
