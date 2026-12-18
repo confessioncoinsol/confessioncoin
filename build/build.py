@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 O = ROOT + 'orig/'
 D = ROOT + 'data/'
 OUT = ROOT + 'public/index.html'
+SITE_URL = os.environ.get('SITE_URL', 'https://confessioncoin.vercel.app')
 sys.path.insert(0, ROOT + 'build')
 import solana
 
@@ -60,6 +61,10 @@ head_new = '''<head>
 <meta name="description" content="The Cryptocurrency Confessional is a place to confess the things that you don't want to in real life.  Secrets are best shared.  Try ConfessionCoin now." />
 <meta name="keywords" content="Cryptocurrency Confessions" />
 <meta name="robots" content="noodp,noydir" />
+<meta property="og:title" content="ConfessionCoin" />
+<meta property="og:description" content="The Cryptocurrency Confessional. Secrets are better shared." />
+<meta property="og:image" content="%s/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href='https://fonts.googleapis.com/css?family=Ubuntu' rel='stylesheet' type='text/css'>
 <style type="text/css">
@@ -85,7 +90,7 @@ body { background-color: #333333; }
 #penance-address, #current-tip-address { word-break: break-all; }
 .confession .text { overflow-wrap: anywhere; }
 </style>
-</head>''' % (style, uicss, loadercss, loaderjs)
+</head>''' % (SITE_URL, style, uicss, loadercss, loaderjs)
 page = page.replace(head_old, head_new)
 page = page.replace('<!-- Copyright (C) 2014 ConfessionCoin -->\n', '')
 page = '<!-- Copyright (C) 2014 ConfessionCoin -->\n' + page[page.index('<!DOCTYPE'):]
